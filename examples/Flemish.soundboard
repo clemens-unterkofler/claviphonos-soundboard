@@ -1,0 +1,91 @@
+{
+  "soundboard": {
+    "id": "claviphonos.flemish",
+    "levels": {
+      "highFrequency": 15000,
+      "left": [
+        1.19,
+        -1.4,
+        -5.26,
+        -5.92,
+        -5.93,
+        -4.79,
+        -2.83,
+        0.55,
+        2.96,
+        5.35,
+        8.38,
+        13.16
+      ],
+      "lowFrequency": 100,
+      "right": [
+        1.1,
+        -4.27,
+        -3.13,
+        -4.46,
+        -7.2,
+        -1.09,
+        -2.09,
+        -0.33,
+        3.74,
+        4.62,
+        8.22,
+        12.72
+      ]
+    },
+    "name": "Flemish",
+    "resonances": [
+      {
+        "decay": 71,
+        "frequency": 145,
+        "gain": 25.2
+      },
+      {
+        "decay": 183,
+        "frequency": 215,
+        "gain": 23.0
+      },
+      {
+        "decay": 83,
+        "frequency": 265,
+        "gain": 18.3
+      },
+      {
+        "decay": 143,
+        "frequency": 395,
+        "gain": 12.4
+      },
+      {
+        "decay": 150,
+        "frequency": 455,
+        "gain": 11.9
+      },
+      {
+        "decay": 169,
+        "frequency": 530,
+        "gain": 10.9
+      },
+      {
+        "decay": 195,
+        "frequency": 645,
+        "gain": 8.2
+      },
+      {
+        "decay": 169,
+        "frequency": 740,
+        "gain": 11.6
+      },
+      {
+        "decay": 186,
+        "frequency": 920,
+        "gain": 12.5
+      },
+      {
+        "decay": 144,
+        "frequency": 1045,
+        "gain": 14.0
+      }
+    ]
+  },
+  "version": 1
+}

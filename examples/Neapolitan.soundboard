@@ -1,0 +1,81 @@
+{
+  "soundboard": {
+    "id": "claviphonos.neapolitan",
+    "levels": {
+      "highFrequency": 15000,
+      "left": [
+        -9.65,
+        -12.43,
+        0.02,
+        -1.19,
+        0.84,
+        0.27,
+        -2.21,
+        3.38,
+        2.71,
+        2.54,
+        4.47,
+        9.42
+      ],
+      "lowFrequency": 100,
+      "right": [
+        -8.82,
+        -12.01,
+        -0.83,
+        0.03,
+        1.01,
+        -0.27,
+        -0.42,
+        1.59,
+        2.95,
+        2.95,
+        6.45,
+        9.33
+      ]
+    },
+    "name": "Neapolitan",
+    "resonances": [
+      {
+        "decay": 194,
+        "frequency": 190,
+        "gain": 10.9
+      },
+      {
+        "decay": 162,
+        "frequency": 230,
+        "gain": 10.7
+      },
+      {
+        "decay": 143,
+        "frequency": 270,
+        "gain": 12.0
+      },
+      {
+        "decay": 116,
+        "frequency": 345,
+        "gain": 7.9
+      },
+      {
+        "decay": 92,
+        "frequency": 500,
+        "gain": 1.6
+      },
+      {
+        "decay": 103,
+        "frequency": 595,
+        "gain": 13.1
+      },
+      {
+        "decay": 259,
+        "frequency": 730,
+        "gain": 10.4
+      },
+      {
+        "decay": 179,
+        "frequency": 1570,
+        "gain": 12.5
+      }
+    ]
+  },
+  "version": 1
+}
