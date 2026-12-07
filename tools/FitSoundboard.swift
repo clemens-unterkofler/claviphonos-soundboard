@@ -152,6 +152,8 @@ func hermitianEigenvectors(_ matrix: [Complex], size n: Int) -> (values: [Double
 
 /// Eigenvalues of a small general complex matrix given column-major.
 func eigenvalues(_ matrix: [Complex], size n: Int) -> [Complex] {
+    // A singular fit gives NaNs, which LAPACK rejects with messages on standard output, into the emitted file.
+    guard matrix.allSatisfy({ $0.re.isFinite && $0.im.isFinite }) else { return [] }
     var a = matrix.map { __CLPK_doublecomplex(r: $0.re, i: $0.im) }
     var jobvl = CChar(UInt8(ascii: "N")), jobvr = CChar(UInt8(ascii: "N"))
     var size = __CLPK_integer(n), lda = __CLPK_integer(n), info = __CLPK_integer(0)
