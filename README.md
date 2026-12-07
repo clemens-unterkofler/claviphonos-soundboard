@@ -141,7 +141,8 @@ The steps:
 1. [Get recordings](#1-get-recordings) of single notes of the instrument.
 2. [Fit the body levels](#2-fit-the-body-levels) with `fit-soundboard`, which writes the `.soundboard` file.
 3. [Find the resonances](#3-find-the-resonances) with `body-peaks` and `cluster-peaks.py`.
-4. [Set the gains](#4-set-the-gains) by ear, and write the resonances with `set-resonances.py`.
+4. [Set the gains](#4-set-the-gains) by ear, write the resonances with `set-resonances.py`, and move them off the
+   strings with `clear-resonances.py`.
 5. [Listen and iterate](#5-listen-and-iterate) in the app.
 
 ### 1. Get recordings
@@ -253,6 +254,12 @@ per line: frequency in Hz, decay in dB/s, gain in dB.
 Take the frequency and decay from the group's medians, rounded. The decay is measured over 120 ms and is only
 rough; keep it within the range the other resonances show unless the recordings clearly ring longer or shorter.
 
+Notes taken from pieces with `extract-notes` rarely give resonances: other notes sound between their partials, and
+their peaks recur across notes just as resonances do. Two signs tell them apart. They decay as slowly as strings,
+under about 60 dB/s, or as fast as a damper cuts them; and their frequencies fall on the notes of the piece's tuning,
+within the 5 Hz steps `body-peaks` takes. When most groups show either, take the resonances of a similar instrument's
+soundboard instead, such as one in [examples/](examples), and keep the levels fitted to the recordings.
+
 ### 4. Set the gains
 
 The tools cannot measure the gains, as they depend on how the app renders the strings. Start every resonance at 10
@@ -269,6 +276,26 @@ python3 tools/set-resonances.py "My Harpsichord.soundboard" resonances.txt
 python3 tools/check-soundboard.py "My Harpsichord.soundboard"
 ```
 
+Then move the resonances off the strings of the voicing the soundboard is played with. A resonance within a
+bandwidth or so of a string's fundamental, or of its second partial, lifts that one note by up to its gain: levelling
+its plucking force makes its attack as loud as its neighbours', but its ring stays louder. `clear-resonances.py`
+moves each resonance closer than 1.5 bandwidths to such a pitch into the middle of the nearer gap between the pitches
+either side, keeping its decay and gain:
+
+```sh
+python3 tools/clear-resonances.py "My Harpsichord.soundboard" "My Harpsichord.voicing"
+```
+
+It prints each resonance's nearest pitch before and after. Second partials lie an octave above the strings, near
+other strings' fundamentals, and third partials near the same note grid too, so the gaps between the notes are the
+only clear places. Below about 300 Hz they are narrow: a semitone there is 8–15 Hz wide, while a resonance's bandwidth
+is 2.5–7 Hz, so even in the middle of a gap a strong low resonance still lifts the notes either side by 10 dB or
+more. Lower the gain of such a resonance until those notes stand no more than about 5 dB above their neighbours; a
+gain of 15–17 dB, against 23–25 dB, does that for typical low resonances.
+
+The voicing is the app's `.voicing` document; the tool reads only its strings' names and frequencies. Run it again
+whenever the soundboard is to be played in another tuning or at another pitch.
+
 ### 5. Listen and iterate
 
 Import the file in the app's Soundboards window and play a voicing with it. Change the table or the levels, run
@@ -276,9 +303,8 @@ Import the file in the app's Soundboards window and play a voicing with it. Chan
 
 What to listen for:
 
-- **A single note too loud.** A resonance right at a string's fundamental makes that note's ring louder than its
-  neighbours' even when its plucking force is levelled. Move the resonance a few Hz to fall between two notes of the
-  tuning the soundboard is played in, or lower its gain.
+- **A single note too loud.** A resonance near a string's fundamental makes that note's ring louder than its
+  neighbours' even when its plucking force is levelled. Run `clear-resonances.py`, or lower the resonance's gain.
 - **Too much or too little knock.** Scale all gains together.
 - **Too bright or too dull.** Lower or raise the top few bands of both channels together.
 - **A lopsided stereo image.** The left and right curves differ by more than a few dB over a wide range; bring them
@@ -293,6 +319,7 @@ What to listen for:
 | [tools/BodyPeaks.swift](tools/BodyPeaks.swift) | Lists the peaks between a note's partials right after its pluck or release. |
 | [tools/cluster-peaks.py](tools/cluster-peaks.py) | Groups the peaks of many notes into candidate resonances. |
 | [tools/set-resonances.py](tools/set-resonances.py) | Writes a table of resonances into a `.soundboard` file. |
+| [tools/clear-resonances.py](tools/clear-resonances.py) | Moves resonances off a voicing's string pitches, into the gaps between them. |
 | [tools/check-soundboard.py](tools/check-soundboard.py) | Checks `.soundboard` files as the app does, and prints their levels and resonances. |
 
 Each tool's header describes its method and options in detail.
